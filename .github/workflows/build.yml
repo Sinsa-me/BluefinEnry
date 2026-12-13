@@ -74,11 +74,11 @@ jobs:
             ${IMAGE_NAME} \
             ${DEFAULT_TAG}
 
-      # https://github.com/coreos/chunkah for more info
-      - name: Rechunk with Chunkah
+      # Keeps SELinux labels in the image, chunkah does not
+      - name: Rechunk with rpm-ostree
         id: rechunk
         run: |
-          just rechunk \
+          just ostree-rechunk \
             ${IMAGE_NAME} \
             ${DEFAULT_TAG}
 
