@@ -1,0 +1,155 @@
+config_version = 20
+
+[backdrop]
+enabled = true
+
+[bar]
+order = [ "Hyprland" ]
+
+    [bar.Hyprland]
+    background_opacity = 0.7399999834597111
+    center = [ "media", "clock", "audio_visualizer" ]
+    end = [ "tray", "clipboard", "bluetooth", "brightness", "volume", "network", "battery", "notifications", "session" ]
+    radius = 58
+    start = [ "taskbar", "workspaces", "date", "wallhaven" ]
+    widget_spacing = 9
+
+[dock]
+auto_hide = true
+launcher_position = "start"
+radius = 6
+reserve_space = false
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[noctalia_state]
+setup_wizard_completed = true
+
+[plugins]
+enabled = [ "noctalia/bongocat", "noctalia/wallhaven", "noctalia/bitwarden", "noctalia/notes", "yugaaank/better-clock" ]
+
+[shell]
+polkit_agent = true
+settings_show_advanced = true
+
+    [shell.launcher]
+    category_icons_only = true
+
+    [shell.panel]
+    transparency_mode = "soft"
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+    [[shell.session.actions]]
+    action = "command"
+    command = "notify-send 'Noctalia' 'Custom session entry'"
+    countdown_seconds = 0.0
+    enabled = false
+    variant = "default"
+
+[theme]
+builtin = "Catppuccin"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "hyprland", "luciole", "niri" ]
+    community_ids = [ "fuzzel" ]
+
+[widget.audio_visualizer]
+bands = 25
+capsule = false
+color_1 = "secondary"
+mirrored = false
+show_tooltip = true
+width = 140
+
+[widget.clock]
+anchor = true
+capsule = false
+format = "{:%a %d %b %H:%M}"
+tooltip_format = "{:%a %d %b %H:%M}"
+
+[widget.date]
+enabled = false
+
+[widget.launcher]
+glyph = "rocket"
+
+[widget.media]
+capsule = false
+hide_when_no_media = true
+max_length = 140
+title_scroll = "on_hover"
+
+[widget.network]
+show_label = false
+
+[widget.taskbar]
+capsule_radius = "auto"
+group_by_workspace = true
+group_single_icon_per_app = true
+hide_empty_workspaces = true
+
+[widget.volume]
+mute_color = "on_surface_variant"
+
+[widget.wallhaven]
+enabled = false
+type = "noctalia/wallhaven:wallhaven"
+
+[widget.workspaces]
+enabled = false
+pill_scale = 0.8
+show_labels = false
