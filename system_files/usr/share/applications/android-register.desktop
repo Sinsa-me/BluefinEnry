@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Activate Play Store
+Exec=/usr/bin/android-register
+Icon=waydroid
+Categories=Utility;

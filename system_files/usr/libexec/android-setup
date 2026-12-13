@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+waydroid init -s GAPPS \
+  -c https://ota.waydro.id/system \
+  -v https://ota.waydro.id/vendor
+test -d /var/lib/waydroid/rootfs
+restorecon -R /var/lib/waydroid
+touch /var/lib/waydroid/.android-ready

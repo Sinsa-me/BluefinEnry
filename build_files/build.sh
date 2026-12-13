@@ -14,7 +14,7 @@ cp -avf "/ctx/system_files"/. /
 
 # this installs a package from fedora repos
 dnf5 install -y tmux
-
+dnf5 install -y waydroid
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
@@ -23,5 +23,11 @@ dnf5 install -y tmux
 # dnf5 -y copr disable ublue-os/staging
 
 #### Example for enabling a System Unit File
-
+systemctl enable waydroid-container.service
 systemctl enable podman.socket
+systemctl enable android-setup.service
+APP=/usr/share/applications/Waydroid.desktop
+sed -i -e 's|^Exec=waydroid$|Exec=/usr/bin/android-open|' \
+  -e 's|^Name=Waydroid$|Name=Android|' \
+  -e 's|^Actions=.*|Actions=stop;|' "$APP"
+grep -q '^Exec=/usr/bin/android-open$' "$APP"
